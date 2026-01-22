@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Todo App</title>
+
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+</head>
+
+<body id="body"
+class="min-h-screen bg-gradient-to-br from-indigo-100 via-sky-100 to-purple-100 transition-all duration-300">
+
+    <div class="max-w-3xl mx-auto py-10 px-4 backdrop-blur-sm">
+
+        <!-- Header -->
+        <h1 class="text-4xl font-bold text-center mb-10 text-gray-800">
+            📝 Todo List
+        </h1>
+
+        <!-- Create Form -->
+        <div class="bg-white p-6 rounded-2xl shadow mb-10">
+            <h2 class="text-xl font-semibold mb-4 text-gray-700">
+                Add New Task
+            </h2>
+
+            <form method="post" class="space-y-4">
+                {% csrf_token %}
+
+                <div class="space-y-3 text-gray-800">
+                    {{ form.as_p }}
+                </div>
+
+                <button type="submit"
+                    class="w-full bg-blue-600 text-white py-2 rounded-lg hover:bg-blue-700 transition font-semibold">
+                    ➕ Add Task
+                </button>
+            </form>
+        </div>
+
+        <!-- Pending Tasks -->
+        <h2 class="text-2xl font-semibold mb-4 text-gray-800">
+            ⏳ Pending Tasks
+        </h2>
+
+        <div class="space-y-4">
+            {% for todo in todo_data %}
+            {% if not todo.is_completed %}
+            <div class="bg-white p-5 rounded-xl shadow border-l-4 border-yellow-500">
+
+                <div class="flex justify-between items-start">
+                    <div>
+                        <p class="text-xl font-semibold text-gray-800">
+                            {{ todo.title }}
+                        </p>
+                        <p class="text-gray-600 mt-1">
+                            {{ todo.description }}
+                        </p>
+                    </div>
+
+                    <span class="text-sm bg-yellow-100 text-yellow-700 px-3 py-1 rounded-full">
+                        Pending
+                    </span>
+                </div>
+
+                <div class="flex gap-3 mt-4">
+                    <!-- Complete -->
+                    <form action="{% url 'complete_todo' todo.id %}" method="post">
+                        {% csrf_token %}
+                        <button
+                            class="bg-green-600 text-white px-4 py-2 rounded-lg hover:bg-green-700 transition">
+                            ✔ Complete
+                        </button>
+                    </form>
+
+                    <!-- Delete -->
+                    <form action="{% url 'delete_todo' todo.id %}" method="post">
+                        {% csrf_token %}
+                        <button
+                            class="bg-red-600 text-white px-4 py-2 rounded-lg hover:bg-red-700 transition">
+                            🗑 Delete
+                        </button>
+                    </form>
+                </div>
+            </div>
+            {% endif %}
+            {% endfor %}
+        </div>
+
+        <!-- Completed Tasks -->
+        <h2 class="text-2xl font-semibold mt-12 mb-4 text-gray-800">
+            ✅ Completed Tasks
+        </h2>
+
+        <div class="space-y-4">
+            {% for todo in todo_data %}
+            {% if todo.is_completed %}
+            <div class="bg-white p-5 rounded-xl shadow border-l-4 border-green-500 opacity-90">
+
+                <div class="flex justify-between items-start">
+                    <div>
+                        <p class="text-xl font-semibold text-gray-800 line-through">
+                            {{ todo.title }}
+                        </p>
+                        <p class="text-gray-600 mt-1 line-through">
+                            {{ todo.description }}
+                        </p>
+                    </div>
+
+                    <span class="text-sm bg-green-100 text-green-700 px-3 py-1 rounded-full">
+                        Completed
+                    </span>
+                </div>
+
+                <form action="{% url 'delete_todo' todo.id %}" method="post" class="mt-4">
+                    {% csrf_token %}
+                    <button
+                        class="bg-red-600 text-white px-4 py-2 rounded-lg hover:bg-red-700 transition">
+                        🗑 Delete
+                    </button>
+                </form>
+
+            </div>
+            {% endif %}
+            {% endfor %}
+        </div>
+
+    </div>
+
+</body>
+</html>
