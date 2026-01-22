@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>About - Todo App</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+</head>
+<body class="min-h-screen bg-gradient-to-br from-indigo-100 via-sky-100 to-purple-100 transition-all duration-300">
+
+    <div class="max-w-3xl mx-auto py-10 px-4 backdrop-blur-sm">
+
+        <!-- Navbar (Left-aligned) -->
+        <nav class="flex justify-start gap-6 mb-10">
+            <a href="{% url 'home' %}" class="text-blue-600 font-semibold hover:underline">Home</a>
+            <a href="{% url 'about' %}" class="text-blue-600 font-semibold hover:underline">About</a>
+            <a href="{% url 'contact' %}" class="text-blue-600 font-semibold hover:underline">Contact</a>
+        </nav>
+
+        <!-- About Header -->
+        <h1 class="text-4xl font-bold text-left mb-6 text-gray-800">ℹ️ About Todo App</h1>
+
+        <!-- About Content -->
+        <div class="bg-white p-6 rounded-2xl shadow text-gray-700 space-y-6">
+
+            <p>
+                The Todo App is a simple and efficient task management application built using Python, Django, and Tailwind CSS.
+                It allows users to add, complete, and delete tasks with ease.
+            </p>
+
+            <p class="font-semibold">Features include:</p>
+
+            <!-- Modern Styled List -->
+            <ul class="space-y-3">
+                <li class="flex items-start gap-2">
+                    <span class="text-blue-600 font-bold">•</span>
+                    <span>Add new tasks with title and description</span>
+                </li>
+                <li class="flex items-start gap-2">
+                    <span class="text-green-600 font-bold">•</span>
+                    <span>Mark tasks as completed</span>
+                </li>
+                <li class="flex items-start gap-2">
+                    <span class="text-red-600 font-bold">•</span>
+                    <span>Delete tasks</span>
+                </li>
+                <li class="flex items-start gap-2">
+                    <span class="text-purple-600 font-bold">•</span>
+                    <span>Responsive design for all devices</span>
+                </li>
+            </ul>
+
+            <p>
+                This project helps you stay organized and manage your daily tasks efficiently.
+            </p>
+
+            <p class="text-right font-semibold">
+                — Developed by Nikhil Vaykul
+            </p>
+        </div>
+
+    </div>
+
+</body>
+</html>

@@ -90,3 +90,10 @@ def post(self,request):
             my_data_model.save()
 
             return redirect('home')
+
+
+def about(request):
+    return render(request, 'about.html')
+
+def contact(request):
+    return render(request, 'contact.html')

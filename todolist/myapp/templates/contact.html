@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Contact - Todo App</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+</head>
+<body class="min-h-screen bg-gradient-to-br from-indigo-100 via-sky-100 to-purple-100 transition-all duration-300">
+
+    <div class="max-w-3xl mx-auto py-10 px-4 backdrop-blur-sm">
+
+        <!-- Navbar (Left-aligned) -->
+        <nav class="flex justify-start gap-6 mb-10">
+            <a href="{% url 'home' %}" class="text-blue-600 font-semibold hover:underline">Home</a>
+            <a href="{% url 'about' %}" class="text-blue-600 font-semibold hover:underline">About</a>
+            <a href="{% url 'contact' %}" class="text-blue-600 font-semibold hover:underline">Contact</a>
+        </nav>
+
+        <!-- Header -->
+        <h1 class="text-4xl font-bold text-left mb-6 text-gray-800">📬 Contact Us</h1>
+
+        <!-- Contact Form (Formsubmit ready) -->
+        <form action="https://formsubmit.co/tujhaemail@gmail.com" method="POST" class="bg-white shadow-md rounded-2xl p-6 space-y-4">
+            <!-- You can remove {% csrf_token %} because Formsubmit does not need it -->
+            <input type="hidden" name="_captcha" value="false"> <!-- disables their captcha -->
+
+            <div>
+                <label class="block text-gray-700 font-semibold mb-1" for="name">Name</label>
+                <input class="w-full border border-gray-300 rounded px-3 py-2 focus:ring-2 focus:ring-blue-400 focus:outline-none" type="text" id="name" name="name" placeholder="Your Name" required>
+            </div>
+            <div>
+                <label class="block text-gray-700 font-semibold mb-1" for="email">Email</label>
+                <input class="w-full border border-gray-300 rounded px-3 py-2 focus:ring-2 focus:ring-blue-400 focus:outline-none" type="email" id="email" name="email" placeholder="you@example.com" required>
+            </div>
+            <div>
+                <label class="block text-gray-700 font-semibold mb-1" for="message">Message</label>
+                <textarea class="w-full border border-gray-300 rounded px-3 py-2 focus:ring-2 focus:ring-blue-400 focus:outline-none" id="message" name="message" rows="5" placeholder="Your message..." required></textarea>
+            </div>
+            <button type="submit" class="bg-blue-600 text-white font-semibold px-6 py-2 rounded-lg hover:bg-blue-700 transition-colors duration-200">
+                Send Message
+            </button>
+        </form>
+
+    </div>
+
+</body>
+</html>
